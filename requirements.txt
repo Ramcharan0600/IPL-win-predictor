@@ -1,0 +1,20 @@
+# Full environment (notebook + API + report). The API alone needs only backend/requirements.txt
+numpy==2.0.2
+pandas==3.1.1
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.6.0
+xgboost==3.4.1
+lightgbm==4.7.0
+shap==0.54.1
+matplotlib==3.11.2
+seaborn==0.13.2
+fastapi==0.165.0
+uvicorn==0.54.0
+pydantic==2.14.3
+httpx==0.28.1
+jupyter
+ipykernel
+nbclient
+nbformat
+python-docx==1.2.0

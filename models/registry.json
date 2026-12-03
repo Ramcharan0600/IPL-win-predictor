@@ -1,0 +1,697 @@
+{
+  "version": "1.0.0",
+  "trained_at": "2026-12-03 17:53",
+  "default_classification": "gradient_boosting",
+  "default_regression": "voting_reg",
+  "models": [
+    {
+      "id": "logreg",
+      "name": "Logistic Regression",
+      "task": "classification",
+      "family": "linear",
+      "file": "models/classification/logreg.joblib",
+      "size_mb": 0.0,
+      "is_default": false,
+      "metrics": {
+        "test": {
+          "Accuracy": 0.8015681774717919,
+          "Precision": 0.8838934572756525,
+          "Recall": 0.7177384235738133,
+          "F1": 0.7921973884482897,
+          "ROC_AUC": 0.9058413366088606,
+          "PR_AUC": 0.913831832046941,
+          "Brier": 0.13597430773929686,
+          "LogLoss": 0.41614364367906664
+        },
+        "validation": {
+          "Accuracy": 0.7918557662418402,
+          "Precision": 0.7936708860759494,
+          "Recall": 0.7849273910866299,
+          "F1": 0.7892749244712991,
+          "ROC_AUC": 0.8776997084486802,
+          "Brier": 0.1426940793872447
+        }
+      }
+    },
+    {
+      "id": "naive_bayes",
+      "name": "Gaussian Naive Bayes",
+      "task": "classification",
+      "family": "probabilistic",
+      "file": "models/classification/naive_bayes.joblib",
+      "size_mb": 0.0,
+      "is_default": false,
+      "metrics": {
+        "test": {
+          "Accuracy": 0.7898642187798814,
+          "Precision": 0.7690658698194102,
+          "Recall": 0.859268398896792,
+          "F1": 0.8116687234334293,
+          "ROC_AUC": 0.8678758040126713,
+          "PR_AUC": 0.8542522610726104,
+          "Brier": 0.16544503180098413,
+          "LogLoss": 0.6547921868780765
+        },
+        "validation": {
+          "Accuracy": 0.7428038545228474,
+          "Precision": 0.700260010400416,
+          "Recall": 0.8428893340010015,
+          "F1": 0.7649832414929273,
+          "ROC_AUC": 0.8298785092545573,
+          "Brier": 0.1962166092494248
+        }
+      }
+    },
+    {
+      "id": "decision_tree",
+      "name": "Decision Tree",
+      "task": "classification",
+      "family": "tree",
+      "file": "models/classification/decision_tree.joblib",
+      "size_mb": 0.25,
+      "is_default": false,
+      "metrics": {
+        "test": {
+          "Accuracy": 0.7378466245936125,
+          "Precision": 0.7996364895274364,
+          "Recall": 0.6705617651328204,
+          "F1": 0.7294331280593715,
+          "ROC_AUC": 0.7971990244454735,
+          "PR_AUC": 0.7778673222730492,
+          "Brier": 0.21841692326750042,
+          "LogLoss": 2.2423883114104
+        },
+        "validation": {
+          "Accuracy": 0.7114081442337582,
+          "Precision": 0.7211792702273929,
+          "Recall": 0.6828993490235353,
+          "F1": 0.7015174897119342,
+          "ROC_AUC": 0.7570160971975438,
+          "Brier": 0.2433956167734363
+        }
+      }
+    },
+    {
+      "id": "random_forest",
+      "name": "Random Forest (tuned)",
+      "task": "classification",
+      "family": "bagging",
+      "file": "models/classification/random_forest.joblib",
+      "size_mb": 15.17,
+      "is_default": false,
+      "metrics": {
+        "test": {
+          "Accuracy": 0.7949894817364697,
+          "Precision": 0.8808360477741585,
+          "Recall": 0.7065611844970242,
+          "F1": 0.7841320982682239,
+          "ROC_AUC": 0.8999242519592673,
+          "PR_AUC": 0.9059961473073617,
+          "Brier": 0.1396866505448368,
+          "LogLoss": 0.4286864339694531
+        },
+        "validation": {
+          "Accuracy": 0.7767485234690705,
+          "Precision": 0.7841540648830296,
+          "Recall": 0.7595142714071107,
+          "F1": 0.771637519872814,
+          "ROC_AUC": 0.8656716472139356,
+          "Brier": 0.1502090728517031
+        }
+      }
+    },
+    {
+      "id": "extra_trees",
+      "name": "Extra Trees",
+      "task": "classification",
+      "family": "bagging",
+      "file": "models/classification/extra_trees.joblib",
+      "size_mb": 21.32,
+      "is_default": false,
+      "metrics": {
+        "test": {
+          "Accuracy": 0.8004207305412124,
+          "Precision": 0.876627947905667,
+          "Recall": 0.7230367252141094,
+          "F1": 0.7924588338238804,
+          "ROC_AUC": 0.9022132696125416,
+          "PR_AUC": 0.9083448629332586,
+          "Brier": 0.13599088497379155,
+          "LogLoss": 0.4153608941846353
+        },
+        "validation": {
+          "Accuracy": 0.7819086105066833,
+          "Precision": 0.7897051215726849,
+          "Recall": 0.7643965948923385,
+          "F1": 0.7768447837150128,
+          "ROC_AUC": 0.8698652137153489,
+          "Brier": 0.14804594031160334
+        }
+      }
+    },
+    {
+      "id": "adaboost",
+      "name": "AdaBoost",
+      "task": "classification",
+      "family": "boosting",
+      "file": "models/classification/adaboost.joblib",
+      "size_mb": 0.05,
+      "is_default": false,
+      "metrics": {
+        "test": {
+          "Accuracy": 0.7996557659208262,
+          "Precision": 0.8509204470742933,
+          "Recall": 0.7514878792277544,
+          "F1": 0.7981191705850613,
+          "ROC_AUC": 0.8961062529233237,
+          "PR_AUC": 0.8982646486414302,
+          "Brier": 0.15930122340764036,
+          "LogLoss": 0.49357456479226675
+        },
+        "validation": {
+          "Accuracy": 0.7755672987255207,
+          "Precision": 0.7986357435197817,
+          "Recall": 0.7328492739108663,
+          "F1": 0.7643295469382426,
+          "ROC_AUC": 0.8681591765195031,
+          "Brier": 0.17217143664166001
+        }
+      }
+    },
+    {
+      "id": "gradient_boosting",
+      "name": "Gradient Boosting (tuned)",
+      "task": "classification",
+      "family": "boosting",
+      "file": "models/classification/gradient_boosting.joblib",
+      "size_mb": 0.05,
+      "is_default": true,
+      "metrics": {
+        "test": {
+          "Accuracy": 0.798661311914324,
+          "Precision": 0.8863677618442548,
+          "Recall": 0.708811148207287,
+          "F1": 0.7877076947894822,
+          "ROC_AUC": 0.902944548753271,
+          "PR_AUC": 0.9102964206354108,
+          "Brier": 0.13812703922299338,
+          "LogLoss": 0.4225821546150995
+        },
+        "validation": {
+          "Accuracy": 0.7876903947777433,
+          "Precision": 0.7972182503574679,
+          "Recall": 0.7677766649974962,
+          "F1": 0.7822205216504049,
+          "ROC_AUC": 0.8785280242210914,
+          "Brier": 0.14268172793166653
+        }
+      }
+    },
+    {
+      "id": "xgboost",
+      "name": "XGBoost (tuned)",
+      "task": "classification",
+      "family": "boosting",
+      "file": "models/classification/xgboost.joblib",
+      "size_mb": 0.05,
+      "is_default": false,
+      "metrics": {
+        "test": {
+          "Accuracy": 0.8023331420921782,
+          "Precision": 0.8855454056958625,
+          "Recall": 0.7176658440992887,
+          "F1": 0.7928159076330982,
+          "ROC_AUC": 0.904049594287956,
+          "PR_AUC": 0.9100258846425084,
+          "Brier": 0.1359439492225647,
+          "LogLoss": 0.4176551401615143
+        },
+        "validation": {
+          "Accuracy": 0.78843643145788,
+          "Precision": 0.7969944293302241,
+          "Recall": 0.7701552328492739,
+          "F1": 0.7833450054115999,
+          "ROC_AUC": 0.8767446278717818,
+          "Brier": 0.1438363492488861
+        }
+      }
+    },
+    {
+      "id": "lightgbm",
+      "name": "LightGBM (tuned)",
+      "task": "classification",
+      "family": "boosting",
+      "file": "models/classification/lightgbm.joblib",
+      "size_mb": 0.15,
+      "is_default": false,
+      "metrics": {
+        "test": {
+          "Accuracy": 0.7971696309045707,
+          "Precision": 0.8879428728371327,
+          "Recall": 0.7039483234141385,
+          "F1": 0.7853123355329744,
+          "ROC_AUC": 0.9041445603077684,
+          "PR_AUC": 0.9097630565029415,
+          "Brier": 0.13771365255845097,
+          "LogLoss": 0.42346477543469124
+        },
+        "validation": {
+          "Accuracy": 0.7891824681380167,
+          "Precision": 0.8022353714661407,
+          "Recall": 0.763770655983976,
+          "F1": 0.7825306227153209,
+          "ROC_AUC": 0.8758713205661277,
+          "Brier": 0.14449881016703747
+        }
+      }
+    },
+    {
+      "id": "voting",
+      "name": "Voting ensemble",
+      "task": "classification",
+      "family": "ensemble",
+      "file": "models/classification/voting.joblib",
+      "size_mb": 15.39,
+      "is_default": false,
+      "metrics": {
+        "test": {
+          "Accuracy": 0.801338688085676,
+          "Precision": 0.888135286670284,
+          "Recall": 0.7128030193061402,
+          "F1": 0.7908680947012401,
+          "ROC_AUC": 0.9052787943292772,
+          "PR_AUC": 0.9119879830274488,
+          "Brier": 0.13615068150926432,
+          "LogLoss": 0.4163455053604802
+        },
+        "validation": {
+          "Accuracy": 0.7882499222878459,
+          "Precision": 0.7973008045678692,
+          "Recall": 0.7691537305958939,
+          "F1": 0.7829743851153307,
+          "ROC_AUC": 0.8765409368220543,
+          "Brier": 0.1439449600565617
+        }
+      }
+    },
+    {
+      "id": "stacking",
+      "name": "Stacking ensemble",
+      "task": "classification",
+      "family": "ensemble",
+      "file": "models/classification/stacking.joblib",
+      "size_mb": 15.39,
+      "is_default": false,
+      "metrics": {
+        "test": {
+          "Accuracy": 0.802180149168101,
+          "Precision": 0.8903301886792453,
+          "Recall": 0.7123675424589926,
+          "F1": 0.7914684299653254,
+          "ROC_AUC": 0.9057621429944644,
+          "PR_AUC": 0.9131044107113346,
+          "Brier": 0.13859731508139395,
+          "LogLoss": 0.4291091560818393
+        },
+        "validation": {
+          "Accuracy": 0.7908610506683246,
+          "Precision": 0.7981686871292236,
+          "Recall": 0.7747871807711567,
+          "F1": 0.7863041544911701,
+          "ROC_AUC": 0.8775995829609549,
+          "Brier": 0.14359005050846904
+        }
+      }
+    },
+    {
+      "id": "linear_reg",
+      "name": "Linear Regression",
+      "task": "regression",
+      "family": "linear",
+      "file": "models/regression/linear_reg.joblib",
+      "size_mb": 0.0,
+      "is_default": false,
+      "metrics": {
+        "test": {
+          "MSE": 698.0170423050089,
+          "MAE": 19.47051279414427,
+          "RMSE": 26.420012155655964,
+          "R2": 0.45213559094194555
+        },
+        "validation": {
+          "MSE": 481.5921598644041,
+          "MAE": 16.599669491762494,
+          "RMSE": 21.945208129894876,
+          "R2": 0.4992039643091969
+        }
+      },
+      "interval": {
+        "powerplay": [
+          -31.816332000704996,
+          42.122518779473985
+        ],
+        "middle": [
+          -24.55795020682086,
+          29.317133492283652
+        ],
+        "death": [
+          -11.22345459926537,
+          15.578891424170621
+        ]
+      }
+    },
+    {
+      "id": "ridge",
+      "name": "Ridge Regression",
+      "task": "regression",
+      "family": "linear",
+      "file": "models/regression/ridge.joblib",
+      "size_mb": 0.0,
+      "is_default": false,
+      "metrics": {
+        "test": {
+          "MSE": 698.1479352429658,
+          "MAE": 19.472481494426003,
+          "RMSE": 26.422489194679706,
+          "R2": 0.4520328547940331
+        },
+        "validation": {
+          "MSE": 481.68162155165123,
+          "MAE": 16.60120262921617,
+          "RMSE": 21.94724633186704,
+          "R2": 0.49911093526501105
+        }
+      },
+      "interval": {
+        "powerplay": [
+          -31.83713859525039,
+          42.157298300726666
+        ],
+        "middle": [
+          -24.56238945981667,
+          29.331596967382367
+        ],
+        "death": [
+          -11.218820624925154,
+          15.562161786117858
+        ]
+      }
+    },
+    {
+      "id": "decision_tree_reg",
+      "name": "Decision Tree",
+      "task": "regression",
+      "family": "tree",
+      "file": "models/regression/decision_tree_reg.joblib",
+      "size_mb": 0.07,
+      "is_default": false,
+      "metrics": {
+        "test": {
+          "MSE": 732.3816973129118,
+          "MAE": 19.774071899906904,
+          "RMSE": 27.062551566933074,
+          "R2": 0.4251632245564242
+        },
+        "validation": {
+          "MSE": 519.0398919308653,
+          "MAE": 17.09362962058476,
+          "RMSE": 22.782447013674044,
+          "R2": 0.4602629737212782
+        }
+      },
+      "interval": {
+        "powerplay": [
+          -31.76216343248506,
+          44.190751445086704
+        ],
+        "middle": [
+          -26.449579831932766,
+          31.588235294117652
+        ],
+        "death": [
+          -11.20953575909661,
+          14.223120220900615
+        ]
+      }
+    },
+    {
+      "id": "random_forest_reg",
+      "name": "Random Forest",
+      "task": "regression",
+      "family": "bagging",
+      "file": "models/regression/random_forest_reg.joblib",
+      "size_mb": 12.9,
+      "is_default": false,
+      "metrics": {
+        "test": {
+          "MSE": 704.8568897282612,
+          "MAE": 19.31735738633496,
+          "RMSE": 26.549141035601533,
+          "R2": 0.44676708453096603
+        },
+        "validation": {
+          "MSE": 486.29369059825905,
+          "MAE": 16.495836882563513,
+          "RMSE": 22.05206771707041,
+          "R2": 0.49431495624507893
+        }
+      },
+      "interval": {
+        "powerplay": [
+          -31.417287388160986,
+          43.43891080630355
+        ],
+        "middle": [
+          -25.329678858302874,
+          30.129981824537484
+        ],
+        "death": [
+          -10.413533093514198,
+          13.281159836887243
+        ]
+      }
+    },
+    {
+      "id": "extra_trees_reg",
+      "name": "Extra Trees",
+      "task": "regression",
+      "family": "bagging",
+      "file": "models/regression/extra_trees_reg.joblib",
+      "size_mb": 17.66,
+      "is_default": false,
+      "metrics": {
+        "test": {
+          "MSE": 701.5473746409332,
+          "MAE": 19.26300964472942,
+          "RMSE": 26.48673960005144,
+          "R2": 0.4493646794573022
+        },
+        "validation": {
+          "MSE": 483.9410691351933,
+          "MAE": 16.46307439577406,
+          "RMSE": 21.998660621392233,
+          "R2": 0.4967613903866068
+        }
+      },
+      "interval": {
+        "powerplay": [
+          -31.369762030067548,
+          43.28804914704325
+        ],
+        "middle": [
+          -25.05693704642484,
+          30.063384243509542
+        ],
+        "death": [
+          -10.1608210966559,
+          13.557977737853435
+        ]
+      }
+    },
+    {
+      "id": "gradient_boosting_reg",
+      "name": "Gradient Boosting",
+      "task": "regression",
+      "family": "boosting",
+      "file": "models/regression/gradient_boosting_reg.joblib",
+      "size_mb": 0.09,
+      "is_default": false,
+      "metrics": {
+        "test": {
+          "MSE": 691.3555718599779,
+          "MAE": 19.08171149991196,
+          "RMSE": 26.293641281876077,
+          "R2": 0.45736409160544345
+        },
+        "validation": {
+          "MSE": 473.53011861133257,
+          "MAE": 16.325523860030422,
+          "RMSE": 21.760747197909648,
+          "R2": 0.5075874859600699
+        }
+      },
+      "interval": {
+        "powerplay": [
+          -31.406335056318778,
+          42.42973328904311
+        ],
+        "middle": [
+          -24.3672006247587,
+          29.38200309201459
+        ],
+        "death": [
+          -10.296372295196486,
+          13.900071371015287
+        ]
+      }
+    },
+    {
+      "id": "xgboost_reg",
+      "name": "XGBoost (tuned)",
+      "task": "regression",
+      "family": "boosting",
+      "file": "models/regression/xgboost_reg.joblib",
+      "size_mb": 0.07,
+      "is_default": false,
+      "metrics": {
+        "test": {
+          "MSE": 688.7266472171722,
+          "MAE": 19.051185987188077,
+          "RMSE": 26.243602024439635,
+          "R2": 0.45942750003044797
+        },
+        "validation": {
+          "MSE": 473.00503351307356,
+          "MAE": 16.318233664951396,
+          "RMSE": 21.74867889121253,
+          "R2": 0.5081335092501551
+        }
+      },
+      "interval": {
+        "powerplay": [
+          -31.257324218749996,
+          42.19214630126954
+        ],
+        "middle": [
+          -24.054516601562497,
+          29.48688659667969
+        ],
+        "death": [
+          -10.083345031738281,
+          13.969506835937505
+        ]
+      }
+    },
+    {
+      "id": "lightgbm_reg",
+      "name": "LightGBM (tuned)",
+      "task": "regression",
+      "family": "boosting",
+      "file": "models/regression/lightgbm_reg.joblib",
+      "size_mb": 0.08,
+      "is_default": false,
+      "metrics": {
+        "test": {
+          "MSE": 691.7280321112019,
+          "MAE": 19.12773968909483,
+          "RMSE": 26.300723034000452,
+          "R2": 0.45707175244598597
+        },
+        "validation": {
+          "MSE": 473.8008885134424,
+          "MAE": 16.308370937358283,
+          "RMSE": 21.766967830027276,
+          "R2": 0.5073059188897107
+        }
+      },
+      "interval": {
+        "powerplay": [
+          -31.31109288955242,
+          42.16006638609776
+        ],
+        "middle": [
+          -24.533585560074208,
+          29.61490523904569
+        ],
+        "death": [
+          -10.191197648757122,
+          14.210346696112008
+        ]
+      }
+    },
+    {
+      "id": "voting_reg",
+      "name": "Voting ensemble",
+      "task": "regression",
+      "family": "ensemble",
+      "file": "models/regression/voting_reg.joblib",
+      "size_mb": 13.05,
+      "is_default": true,
+      "metrics": {
+        "test": {
+          "MSE": 687.0221835785113,
+          "MAE": 19.06227330746332,
+          "RMSE": 26.211108018901285,
+          "R2": 0.46076531115476127
+        },
+        "validation": {
+          "MSE": 472.52094635663303,
+          "MAE": 16.288463014410237,
+          "RMSE": 21.737546925921357,
+          "R2": 0.5086368997724231
+        }
+      },
+      "interval": {
+        "powerplay": [
+          -31.6691306711424,
+          42.63451562128297
+        ],
+        "middle": [
+          -24.242870530516715,
+          29.200053228379925
+        ],
+        "death": [
+          -10.011950453367088,
+          13.965748902721138
+        ]
+      }
+    },
+    {
+      "id": "stacking_reg",
+      "name": "Stacking ensemble",
+      "task": "regression",
+      "family": "ensemble",
+      "file": "models/regression/stacking_reg.joblib",
+      "size_mb": 13.05,
+      "is_default": false,
+      "metrics": {
+        "test": {
+          "MSE": 685.8232617628018,
+          "MAE": 19.07203370155326,
+          "RMSE": 26.188227541450793,
+          "R2": 0.46170632914180265
+        },
+        "validation": {
+          "MSE": 473.1247987076308,
+          "MAE": 16.336524778589997,
+          "RMSE": 21.75143210705058,
+          "R2": 0.5080089683218625
+        }
+      },
+      "interval": {
+        "powerplay": [
+          -31.202837346320162,
+          42.147711258029055
+        ],
+        "middle": [
+          -23.96490590215827,
+          29.15306416241841
+        ],
+        "death": [
+          -10.362047155062859,
+          14.646681895813286
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "project": "IPL Live Win Predictor",
+  "version": "1.0.0",
+  "trained_at": "2026-12-03 17:53",
+  "dataset": {
+    "source": "Cricsheet ipl_male_csv2 (v2.4.0)",
+    "matches": 1243,
+    "deliveries": 295732,
+    "ball_columns": 27
+  },
+  "cleaning": {
+    "matches_before": 1243,
+    "matches_after": 1185,
+    "deliveries_before": 295732,
+    "deliveries_after": 285001,
+    "steps": {
+      "matches without a winner / no result": 25,
+      "tied matches (decided by a super over)": 0,
+      "rain-affected (Duckworth-Lewis) matches": 23,
+      "shortened chases (target_overs != 20)": 10
+    }
+  },
+  "states": {
+    "chase_rows": 132771,
+    "chase_matches": 1185,
+    "inn1_rows": 140381,
+    "inn1_matches": 1185
+  },
+  "teams": [
+    "Chennai Super Kings",
+    "Delhi Capitals",
+    "Gujarat Titans",
+    "Kolkata Knight Riders",
+    "Lucknow Super Giants",
+    "Mumbai Indians",
+    "Punjab Kings",
+    "Rajasthan Royals",
+    "Royal Challengers Bengaluru",
+    "Sunrisers Hyderabad",
+    "Gujarat Lions",
+    "Rising Pune Supergiant",
+    "Pune Warriors",
+    "Deccan Chargers",
+    "Kochi Tuskers Kerala"
+  ],
+  "venues": [
+    "arun jaitley stadium",
+    "brabourne stadium",
+    "dr dy patil sports academy",
+    "dubai international cricket stadium",
+    "eden gardens",
+    "kingsmead",
+    "m chinnaswamy stadium",
+    "ma chidambaram stadium",
+    "maharashtra cricket association stadium",
+    "narendra modi stadium",
+    "punjab cricket association is bindra stadium",
+    "rajiv gandhi international stadium uppal",
+    "sawai mansingh stadium",
+    "sharjah cricket stadium",
+    "sheikh zayed stadium",
+    "wankhede stadium"
+  ],
+  "venue_labels": [
+    {
+      "value": "Feroz Shah Kotla",
+      "label": "Feroz Shah Kotla",
+      "canonical": "arun jaitley stadium"
+    },
+    {
+      "value": "Brabourne Stadium, Mumbai",
+      "label": "Brabourne Stadium, Mumbai",
+      "canonical": "brabourne stadium"
+    },
+    {
+      "value": "Dr DY Patil Sports Academy, Mumbai",
+      "label": "Dr DY Patil Sports Academy, Mumbai",
+      "canonical": "dr dy patil sports academy"
+    },
+    {
+      "value": "Dubai International Cricket Stadium",
+      "label": "Dubai International Cricket Stadium",
+      "canonical": "dubai international cricket stadium"
+    },
+    {
+      "value": "Eden Gardens",
+      "label": "Eden Gardens",
+      "canonical": "eden gardens"
+    },
+    {
+      "value": "Kingsmead",
+      "label": "Kingsmead",
+      "canonical": "kingsmead"
+    },
+    {
+      "value": "M Chinnaswamy Stadium",
+      "label": "M Chinnaswamy Stadium",
+      "canonical": "m chinnaswamy stadium"
+    },
+    {
+      "value": "MA Chidambaram Stadium, Chepauk",
+      "label": "MA Chidambaram Stadium, Chepauk",
+      "canonical": "ma chidambaram stadium"
+    },
+    {
+      "value": "Maharashtra Cricket Association Stadium",
+      "label": "Maharashtra Cricket Association Stadium",
+      "canonical": "maharashtra cricket association stadium"
+    },
+    {
+      "value": "Sardar Patel Stadium, Motera",
+      "label": "Sardar Patel Stadium, Motera",
+      "canonical": "narendra modi stadium"
+    },
+    {
+      "value": "Punjab Cricket Association Stadium, Mohali",
+      "label": "Punjab Cricket Association Stadium, Mohali",
+      "canonical": "punjab cricket association is bindra stadium"
+    },
+    {
+      "value": "Rajiv Gandhi International Stadium, Uppal",
+      "label": "Rajiv Gandhi International Stadium, Uppal",
+      "canonical": "rajiv gandhi international stadium uppal"
+    },
+    {
+      "value": "Sawai Mansingh Stadium",
+      "label": "Sawai Mansingh Stadium",
+      "canonical": "sawai mansingh stadium"
+    },
+    {
+      "value": "Sharjah Cricket Stadium",
+      "label": "Sharjah Cricket Stadium",
+      "canonical": "sharjah cricket stadium"
+    },
+    {
+      "value": "Sheikh Zayed Stadium",
+      "label": "Sheikh Zayed Stadium",
+      "canonical": "sheikh zayed stadium"
+    },
+    {
+      "value": "Wankhede Stadium",
+      "label": "Wankhede Stadium",
+      "canonical": "wankhede stadium"
+    }
+  ],
+  "split": {
+    "train_matches": 806,
+    "val_matches": 142,
+    "test_matches": 237,
+    "train_rows": 90541,
+    "val_rows": 16085,
+    "test_rows": 26145,
+    "train_val_rows": 106626,
+    "test_from": "2023-05-02",
+    "test_to": "2026-05-31"
+  },
+  "features": {
+    "classification": {
+      "numeric": [
+        "runs_left",
+        "balls_left",
+        "wickets_left",
+        "rrr",
+        "crr",
+        "rrr_minus_crr",
+        "runs_per_wicket_left",
+        "par_ratio",
+        "resources_left",
+        "runs_last5",
+        "last5_rate",
+        "form_vs_crr"
+      ],
+      "categorical": [
+        "phase"
+      ]
+    },
+    "regression": {
+      "numeric": [
+        "score",
+        "wickets_down",
+        "balls_bowled",
+        "balls_left",
+        "wickets_left",
+        "crr",
+        "runs_last5",
+        "last5_rate",
+        "form_vs_crr",
+        "resources_left",
+        "projected_crr",
+        "projected_last5"
+      ],
+      "categorical": [
+        "phase"
+      ]
+    }
+  },
+  "final": {
+    "classification": {
+      "id": "gradient_boosting",
+      "name": "Gradient Boosting (tuned)",
+      "test": {
+        "Accuracy": 0.798661311914324,
+        "Precision": 0.8863677618442548,
+        "Recall": 0.708811148207287,
+        "F1": 0.7877076947894822,
+        "ROC_AUC": 0.902944548753271,
+        "PR_AUC": 0.9102964206354108,
+        "Brier": 0.13812703922299338,
+        "LogLoss": 0.4225821546150995
+      },
+      "baselines": {
+        "Majority class": {
+          "Accuracy": 0.526984126984127,
+          "Precision": 0.526984126984127,
+          "Recall": 1.0,
+          "F1": 0.6902286902286903,
+          "ROC_AUC": 0.5,
+          "PR_AUC": 0.526984126984127,
+          "Brier": 0.473015873015873,
+          "LogLoss": 6.5349563147062675
+        },
+        "Rule: current rate vs required rate": {
+          "Accuracy": 0.7550965767833238,
+          "Precision": 0.7717191069191659,
+          "Recall": 0.7601248366961824,
+          "F1": 0.7658780942630443,
+          "ROC_AUC": 0.8376896061743929,
+          "PR_AUC": 0.8327029174701818,
+          "Brier": 0.16727349158301835,
+          "LogLoss": 0.5173029419816176
+        }
+      },
+      "accuracy_by_stage": [
+        {
+          "over_mid": 0.5,
+          "acc": 0.6779,
+          "auc": 0.7889,
+          "n": 1422
+        },
+        {
+          "over_mid": 1.5,
+          "acc": 0.6835,
+          "auc": 0.8168,
+          "n": 1422
+        },
+        {
+          "over_mid": 2.5,
+          "acc": 0.6878,
+          "auc": 0.8276,
+          "n": 1422
+        },
+        {
+          "over_mid": 3.5,
+          "acc": 0.7025,
+          "auc": 0.8513,
+          "n": 1422
+        },
+        {
+          "over_mid": 4.5,
+          "acc": 0.718,
+          "auc": 0.8612,
+          "n": 1422
+        },
+        {
+          "over_mid": 5.5,
+          "acc": 0.73,
+          "auc": 0.8696,
+          "n": 1422
+        },
+        {
+          "over_mid": 7.0,
+          "acc": 0.7697,
+          "auc": 0.8882,
+          "n": 2835
+        },
+        {
+          "over_mid": 9.0,
+          "acc": 0.8084,
+          "auc": 0.8982,
+          "n": 2823
+        },
+        {
+          "over_mid": 11.0,
+          "acc": 0.8298,
+          "auc": 0.9138,
+          "n": 2767
+        },
+        {
+          "over_mid": 13.0,
+          "acc": 0.8626,
+          "auc": 0.9354,
+          "n": 2730
+        },
+        {
+          "over_mid": 15.0,
+          "acc": 0.8834,
+          "auc": 0.9494,
+          "n": 2632
+        },
+        {
+          "over_mid": 17.0,
+          "acc": 0.8969,
+          "auc": 0.9663,
+          "n": 2298
+        },
+        {
+          "over_mid": 19.0,
+          "acc": 0.9215,
+          "auc": 0.9798,
+          "n": 1528
+        }
+      ]
+    },
+    "regression": {
+      "id": "voting_reg",
+      "name": "Voting ensemble",
+      "test": {
+        "MSE": 687.0221835785113,
+        "MAE": 19.06227330746332,
+        "RMSE": 26.211108018901285,
+        "R2": 0.46076531115476127
+      },
+      "baseline": {
+        "MSE": 2014.0977436415276,
+        "MAE": 28.108926326733023,
+        "RMSE": 44.87870033369424,
+        "R2": -0.5808388667151718
+      },
+      "interval_coverage": 0.7688162449591378
+    }
+  },
+  "top_features": {
+    "rrr": 0.1349,
+    "runs_per_wicket_left": 0.09131,
+    "rrr_minus_crr": 0.02173,
+    "wickets_left": 0.01997,
+    "runs_left": 0.00566,
+    "par_ratio": 0.00386,
+    "resources_left": 0.00282,
+    "crr": 0.00123,
+    "balls_left": 0.00043,
+    "form_vs_crr": 0.00028,
+    "phase": 0.00017,
+    "batting_team": 0.0,
+    "venue_group": 0.0,
+    "bowling_team": 0.0,
+    "score": 0.0
+  },
+  "libraries": {
+    "python": "3.12.10",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "pandas": "3.1.1",
+    "numpy": "2.0.2"
+  },
+  "notes": [
+    "Probabilities are for the CHASING team in a standard 20-over innings.",
+    "Trained on 2007/08 to 2026 IPL matches; scoring rates drift over time.",
+    "Player quality, pitch, weather and toss are not modelled."
+  ]
+}

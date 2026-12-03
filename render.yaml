@@ -1,0 +1,14 @@
+# Render blueprint: one web service serves the API AND the built React app (same origin, no CORS setup needed).
+services:
+  - type: web
+    name: ipl-win-predictor
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt && cd frontend && npm install && npm run build
+    startCommand: cd backend && uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.10"
+      - key: NODE_VERSION
+        value: "22"

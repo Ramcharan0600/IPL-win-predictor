@@ -1,0 +1,2139 @@
+{
+ "dataset": {
+  "source": "Cricsheet ipl_male_csv2 (v2.4.0)",
+  "matches": 1243,
+  "deliveries": 295732,
+  "ball_columns": 27
+ },
+ "quality": {
+  "matches": 1243,
+  "matches without a winner": 25,
+  "outcome = tie": 16,
+  "outcome = no result": 9,
+  "Duckworth-Lewis (rain) matches": 23,
+  "matches with a reduced chase (target_overs != 20)": 40,
+  "deliveries with missing batting team": 0,
+  "deliveries with missing runs_off_bat": 0,
+  "fully duplicated delivery rows": 3,
+  "venue spelling variants merged": 23,
+  "team name variants merged": 4
+ },
+ "cleaning": {
+  "matches_before": 1243,
+  "matches_after": 1185,
+  "deliveries_before": 295732,
+  "deliveries_after": 285001,
+  "steps": {
+   "matches without a winner / no result": 25,
+   "tied matches (decided by a super over)": 0,
+   "rain-affected (Duckworth-Lewis) matches": 23,
+   "shortened chases (target_overs != 20)": 10
+  }
+ },
+ "states": {
+  "chase_rows": 132771,
+  "chase_matches": 1185,
+  "inn1_rows": 140381,
+  "inn1_matches": 1185
+ },
+ "target": {
+  "chase_win_share_matches": 0.5451476793248945,
+  "chase_win_share_rows": 0.5252351793689887,
+  "final_score_mean": 169.7029535864979,
+  "final_score_std": 33.32811186154183
+ },
+ "eda_corr": {
+  "label_corr": {
+   "rrr_minus_crr": -0.493,
+   "rrr": -0.487,
+   "runs_per_wicket_left": -0.42,
+   "target": -0.396,
+   "par_ratio": 0.351,
+   "wickets_down": -0.333,
+   "wickets_left": 0.333,
+   "runs_left": -0.257,
+   "crr": 0.132,
+   "resources_left": 0.128,
+   "last5_rate": 0.113,
+   "runs_last5": 0.078,
+   "balls_bowled": -0.059,
+   "balls_left": 0.059,
+   "form_vs_crr": -0.012,
+   "score": 0.011
+  },
+  "collinear_pairs": [
+   [
+    "score",
+    "balls_bowled",
+    0.929
+   ],
+   [
+    "score",
+    "balls_left",
+    -0.929
+   ],
+   [
+    "wickets_down",
+    "wickets_left",
+    -1.0
+   ],
+   [
+    "balls_bowled",
+    "balls_left",
+    -1.0
+   ],
+   [
+    "balls_bowled",
+    "resources_left",
+    -0.971
+   ],
+   [
+    "balls_left",
+    "resources_left",
+    0.971
+   ],
+   [
+    "rrr",
+    "rrr_minus_crr",
+    0.903
+   ]
+  ]
+ },
+ "outliers": {
+  "inn1_total_outliers": 25,
+  "min": 67,
+  "max": 287,
+  "mean_by_year": {
+   "2008": 163.3,
+   "2009": 150.3,
+   "2010": 165.3,
+   "2011": 155.6,
+   "2012": 158.4,
+   "2013": 157.0,
+   "2014": 163.9,
+   "2015": 167.4,
+   "2016": 164.3,
+   "2017": 166.7,
+   "2018": 172.1,
+   "2019": 168.3,
+   "2020": 169.2,
+   "2021": 159.3,
+   "2022": 171.1,
+   "2023": 183.0,
+   "2024": 190.1,
+   "2025": 192.4,
+   "2026": 196.4
+  },
+  "rrr_share_capped": 0.016893749388044076
+ },
+ "venue_chase_rate": {
+  "maharashtra cricket association stadium": 0.451,
+  "ma chidambaram stadium": 0.469,
+  "brabourne stadium": 0.481,
+  "narendra modi stadium": 0.49,
+  "dubai international cricket stadium": 0.512,
+  "arun jaitley stadium": 0.531,
+  "rajiv gandhi international stadium uppal": 0.535,
+  "dr dy patil sports academy": 0.541,
+  "wankhede stadium": 0.546,
+  "m chinnaswamy stadium": 0.548,
+  "eden gardens": 0.561,
+  "punjab cricket association is bindra stadium": 0.576,
+  "sheikh zayed stadium": 0.593,
+  "bharat ratna shri atal bihari vajpayee ekana cricket stadium": 0.615,
+  "sharjah cricket stadium": 0.643,
+  "sawai mansingh stadium": 0.657
+ },
+ "feature_selection": {
+  "ablation": {
+   "A: runs, balls, wickets left": {
+    "ROC_AUC": 0.8768,
+    "LogLoss": 0.4433,
+    "Accuracy": 0.7887,
+    "n_features": 3.0
+   },
+   "B: A + chase ratios (rrr, crr, resources ...)": {
+    "ROC_AUC": 0.8705,
+    "LogLoss": 0.4581,
+    "Accuracy": 0.7788,
+    "n_features": 9.0
+   },
+   "C: B + momentum (last 5 overs)": {
+    "ROC_AUC": 0.8708,
+    "LogLoss": 0.4574,
+    "Accuracy": 0.7826,
+    "n_features": 12.0
+   },
+   "D: C + stage of innings (phase)": {
+    "ROC_AUC": 0.8704,
+    "LogLoss": 0.4579,
+    "Accuracy": 0.7825,
+    "n_features": 15.0
+   },
+   "E: D + teams": {
+    "ROC_AUC": 0.8565,
+    "LogLoss": 0.4772,
+    "Accuracy": 0.762,
+    "n_features": 41.0
+   },
+   "F: E + ground": {
+    "ROC_AUC": 0.8445,
+    "LogLoss": 0.5097,
+    "Accuracy": 0.7626,
+    "n_features": 57.0
+   },
+   "G: D + absolute target and score": {
+    "ROC_AUC": 0.8401,
+    "LogLoss": 0.5356,
+    "Accuracy": 0.7582,
+    "n_features": 17.0
+   }
+  },
+  "mutual_info": {
+   "rrr": 0.2214,
+   "rrr_minus_crr": 0.1923,
+   "target": 0.1881,
+   "runs_per_wicket_left": 0.1715,
+   "par_ratio": 0.1643,
+   "wickets_down": 0.0699,
+   "wickets_left": 0.0684,
+   "resources_left": 0.0615,
+   "runs_left": 0.0436,
+   "crr": 0.027,
+   "last5_rate": 0.0144,
+   "runs_last5": 0.0135,
+   "balls_left": 0.005,
+   "balls_bowled": 0.0045,
+   "form_vs_crr": 0.0027,
+   "score": 0.0
+  },
+  "selected_numeric": [
+   "runs_left",
+   "balls_left",
+   "wickets_left",
+   "rrr",
+   "crr",
+   "rrr_minus_crr",
+   "runs_per_wicket_left",
+   "par_ratio",
+   "resources_left",
+   "runs_last5",
+   "last5_rate",
+   "form_vs_crr"
+  ],
+  "selected_categorical": [
+   "phase"
+  ],
+  "near_duplicate_pairs": [
+   [
+    "score",
+    "balls_bowled",
+    0.929
+   ],
+   [
+    "score",
+    "balls_left",
+    -0.929
+   ],
+   [
+    "wickets_down",
+    "wickets_left",
+    -1.0
+   ],
+   [
+    "balls_bowled",
+    "balls_left",
+    -1.0
+   ],
+   [
+    "balls_bowled",
+    "resources_left",
+    -0.971
+   ],
+   [
+    "balls_left",
+    "resources_left",
+    0.971
+   ],
+   [
+    "rrr",
+    "rrr_minus_crr",
+    0.903
+   ]
+  ],
+  "best_block": "A: runs, balls, wickets left"
+ },
+ "split": {
+  "train_matches": 806,
+  "val_matches": 142,
+  "test_matches": 237,
+  "train_rows": 90541,
+  "val_rows": 16085,
+  "test_rows": 26145,
+  "train_val_rows": 106626,
+  "test_from": "2023-05-02",
+  "test_to": "2026-05-31"
+ },
+ "leakage_demo": {
+  "random_row_split_auc": 0.9314717189235368,
+  "match_split_auc": 0.8294412874096868
+ },
+ "n_features_cls": 15,
+ "baseline_val": {
+  "Majority class": {
+   "Accuracy": 0.4966,
+   "Precision": 0.4966,
+   "Recall": 1.0,
+   "F1": 0.6636,
+   "ROC_AUC": 0.5,
+   "PR_AUC": 0.4966,
+   "Brier": 0.5034,
+   "LogLoss": 6.9546
+  },
+  "Class prior (constant probability)": {
+   "Accuracy": 0.4966,
+   "Precision": 0.4966,
+   "Recall": 1.0,
+   "F1": 0.6636,
+   "ROC_AUC": 0.5,
+   "PR_AUC": 0.4966,
+   "Brier": 0.2511,
+   "LogLoss": 0.6953
+  },
+  "Rule: current rate vs required rate": {
+   "Accuracy": 0.7291,
+   "Precision": 0.7702,
+   "Recall": 0.6478,
+   "F1": 0.7037,
+   "ROC_AUC": 0.8118,
+   "PR_AUC": 0.7973,
+   "Brier": 0.1847,
+   "LogLoss": 0.5646
+  }
+ },
+ "individual_val": {
+  "Logistic Regression": {
+   "family": "individual",
+   "fit_s": 0.9761557579040527,
+   "train_AUC": 0.8727307107703108,
+   "val_Accuracy": 0.7918557662418402,
+   "val_Precision": 0.7936708860759494,
+   "val_Recall": 0.7849273910866299,
+   "val_F1": 0.7892749244712991,
+   "val_ROC_AUC": 0.8776997084486802,
+   "val_PR_AUC": 0.8749232656757303,
+   "val_Brier": 0.1426940793872447,
+   "val_LogLoss": 0.44140816948000094
+  },
+  "Gaussian Naive Bayes": {
+   "family": "individual",
+   "fit_s": 0.8143730163574219,
+   "train_AUC": 0.8310388274308135,
+   "val_Accuracy": 0.7428038545228474,
+   "val_Precision": 0.700260010400416,
+   "val_Recall": 0.8428893340010015,
+   "val_F1": 0.7649832414929273,
+   "val_ROC_AUC": 0.8298785092545573,
+   "val_PR_AUC": 0.8020781338245864,
+   "val_Brier": 0.1962166092494248,
+   "val_LogLoss": 0.743402740327619
+  },
+  "Decision Tree": {
+   "family": "individual",
+   "fit_s": 1.8358945846557617,
+   "train_AUC": 0.9835690050867907,
+   "val_Accuracy": 0.7114081442337582,
+   "val_Precision": 0.7211792702273929,
+   "val_Recall": 0.6828993490235353,
+   "val_F1": 0.7015174897119342,
+   "val_ROC_AUC": 0.7570160971975438,
+   "val_PR_AUC": 0.7115357204204127,
+   "val_Brier": 0.2433956167734363,
+   "val_LogLoss": 2.5496800277608713
+  },
+  "Random Forest": {
+   "family": "bagging",
+   "fit_s": 6.194934844970703,
+   "train_AUC": 0.9661197348685149,
+   "val_Accuracy": 0.7684177805408766,
+   "val_Precision": 0.7811634349030471,
+   "val_Recall": 0.7413620430645969,
+   "val_F1": 0.7607425011240285,
+   "val_ROC_AUC": 0.8547390679696215,
+   "val_PR_AUC": 0.8511969103311302,
+   "val_Brier": 0.15707188832128705,
+   "val_LogLoss": 0.49312579696804254
+  },
+  "Extra Trees": {
+   "family": "bagging",
+   "fit_s": 3.8964083194732666,
+   "train_AUC": 0.9253691326138462,
+   "val_Accuracy": 0.7819086105066833,
+   "val_Precision": 0.7897051215726849,
+   "val_Recall": 0.7643965948923385,
+   "val_F1": 0.7768447837150128,
+   "val_ROC_AUC": 0.8698652137153489,
+   "val_PR_AUC": 0.8665991657129222,
+   "val_Brier": 0.14804594031160334,
+   "val_LogLoss": 0.45380834541062676
+  },
+  "AdaBoost": {
+   "family": "boosting",
+   "fit_s": 31.06479287147522,
+   "train_AUC": 0.86977119464111,
+   "val_Accuracy": 0.7755672987255207,
+   "val_Precision": 0.7986357435197817,
+   "val_Recall": 0.7328492739108663,
+   "val_F1": 0.7643295469382426,
+   "val_ROC_AUC": 0.8681591765195031,
+   "val_PR_AUC": 0.8672638368373461,
+   "val_Brier": 0.17217143664166001,
+   "val_LogLoss": 0.5229352541644959
+  },
+  "Gradient Boosting": {
+   "family": "boosting",
+   "fit_s": 34.63133096694946,
+   "train_AUC": 0.8855990852282294,
+   "val_Accuracy": 0.7864470003108486,
+   "val_Precision": 0.7989494418910046,
+   "val_Recall": 0.7616424636955433,
+   "val_F1": 0.7798500288406076,
+   "val_ROC_AUC": 0.8753033295157012,
+   "val_PR_AUC": 0.8759014406721815,
+   "val_Brier": 0.14465517146190252,
+   "val_LogLoss": 0.44296235980787757
+  },
+  "XGBoost": {
+   "family": "boosting",
+   "fit_s": 4.038892507553101,
+   "train_AUC": 0.8898202163933877,
+   "val_Accuracy": 0.785203605843954,
+   "val_Precision": 0.7989711119905025,
+   "val_Recall": 0.7582623935903856,
+   "val_F1": 0.7780846554049714,
+   "val_ROC_AUC": 0.875531201581921,
+   "val_PR_AUC": 0.875775025371655,
+   "val_Brier": 0.14474600553512573,
+   "val_LogLoss": 0.4487505853176117
+  },
+  "LightGBM": {
+   "family": "boosting",
+   "fit_s": 1.8191721439361572,
+   "train_AUC": 0.9159140763586764,
+   "val_Accuracy": 0.7806652160397887,
+   "val_Precision": 0.7921142258318051,
+   "val_Recall": 0.7570105157736605,
+   "val_F1": 0.7741646396108053,
+   "val_ROC_AUC": 0.8687373950267132,
+   "val_PR_AUC": 0.8678022454835564,
+   "val_Brier": 0.14872829936126722,
+   "val_LogLoss": 0.46241012315703606
+  }
+ },
+ "stage_val": {
+  "model": "Logistic Regression",
+  "rows": [
+   {
+    "over_mid": 0.5,
+    "acc": 0.7019,
+    "auc": 0.7818,
+    "n": 852
+   },
+   {
+    "over_mid": 1.5,
+    "acc": 0.73,
+    "auc": 0.8103,
+    "n": 852
+   },
+   {
+    "over_mid": 2.5,
+    "acc": 0.7488,
+    "auc": 0.822,
+    "n": 852
+   },
+   {
+    "over_mid": 3.5,
+    "acc": 0.7559,
+    "auc": 0.8269,
+    "n": 852
+   },
+   {
+    "over_mid": 4.5,
+    "acc": 0.75,
+    "auc": 0.8261,
+    "n": 852
+   },
+   {
+    "over_mid": 5.5,
+    "acc": 0.7688,
+    "auc": 0.8412,
+    "n": 852
+   },
+   {
+    "over_mid": 7.0,
+    "acc": 0.7852,
+    "auc": 0.8683,
+    "n": 1704
+   },
+   {
+    "over_mid": 9.0,
+    "acc": 0.7669,
+    "auc": 0.8473,
+    "n": 1682
+   },
+   {
+    "over_mid": 11.0,
+    "acc": 0.7684,
+    "auc": 0.8509,
+    "n": 1671
+   },
+   {
+    "over_mid": 13.0,
+    "acc": 0.8061,
+    "auc": 0.8939,
+    "n": 1661
+   },
+   {
+    "over_mid": 15.0,
+    "acc": 0.8426,
+    "auc": 0.9349,
+    "n": 1614
+   },
+   {
+    "over_mid": 17.0,
+    "acc": 0.8758,
+    "auc": 0.9484,
+    "n": 1514
+   },
+   {
+    "over_mid": 19.0,
+    "acc": 0.8909,
+    "auc": 0.9542,
+    "n": 1127
+   }
+  ]
+ },
+ "cv": {
+  "Logistic Regression": {
+   "acc": 0.7766390543259495,
+   "acc_std": 0.016271656351195308,
+   "f1": 0.7960317106200618,
+   "auc": 0.8705287780159073,
+   "auc_std": 0.014579654429160498,
+   "ll": 0.4441920285223621,
+   "fold_auc": [
+    0.8787039735162608,
+    0.8486403901190642,
+    0.8605889662893935,
+    0.8906728551746677,
+    0.8740377049801512
+   ]
+  },
+  "Gaussian Naive Bayes": {
+   "acc": 0.753216311894338,
+   "acc_std": 0.024527834554492395,
+   "f1": 0.7907146241626188,
+   "auc": 0.8330655422594162,
+   "auc_std": 0.024198150599090737,
+   "ll": 0.7182436746317322,
+   "fold_auc": [
+    0.8408888429041437,
+    0.7992743401180535,
+    0.8185896807555917,
+    0.8719596429347811,
+    0.8346152045845119
+   ]
+  },
+  "Decision Tree": {
+   "acc": 0.7136916557695748,
+   "acc_std": 0.014625773446698343,
+   "f1": 0.7290419466916491,
+   "auc": 0.7735645436713023,
+   "auc_std": 0.018367365340527124,
+   "ll": 4.9648176057429625,
+   "fold_auc": [
+    0.7839182853489997,
+    0.7469400519443039,
+    0.7625320747401347,
+    0.8009327264808391,
+    0.7734995798422346
+   ]
+  },
+  "Random Forest": {
+   "acc": 0.7644852891423524,
+   "acc_std": 0.017403735944472518,
+   "f1": 0.7818640510265108,
+   "auc": 0.8597267293733314,
+   "auc_std": 0.015435516030235373,
+   "ll": 0.4606509627238637,
+   "fold_auc": [
+    0.8647552694754322,
+    0.8364597094796071,
+    0.8513276981990224,
+    0.8830282982224728,
+    0.8630626714901224
+   ]
+  },
+  "Extra Trees": {
+   "acc": 0.7747614203005598,
+   "acc_std": 0.017266061112420426,
+   "f1": 0.7929774097210076,
+   "auc": 0.8679167945810414,
+   "auc_std": 0.017429250736765337,
+   "ll": 0.4495234531240036,
+   "fold_auc": [
+    0.874647966991735,
+    0.8412533981010839,
+    0.858126671807338,
+    0.8933867628799904,
+    0.87216917312506
+   ]
+  },
+  "AdaBoost": {
+   "acc": 0.7671530363804043,
+   "acc_std": 0.01683080694131163,
+   "f1": 0.7807656840419975,
+   "auc": 0.8631321118372064,
+   "auc_std": 0.01708629150551182,
+   "ll": 0.5171107605133135,
+   "fold_auc": [
+    0.8773190751189042,
+    0.8367220714611232,
+    0.8537672299622727,
+    0.8848856905041371,
+    0.8629664921395949
+   ]
+  },
+  "Gradient Boosting": {
+   "acc": 0.7714005804879218,
+   "acc_std": 0.016639864793635828,
+   "f1": 0.7889637564937195,
+   "auc": 0.8654121452980041,
+   "auc_std": 0.016132568892363853,
+   "ll": 0.44987736929565114,
+   "fold_auc": [
+    0.874948104309036,
+    0.8375363226553618,
+    0.8595413911179653,
+    0.8847893222931469,
+    0.8702455861145102
+   ]
+  },
+  "XGBoost": {
+   "acc": 0.7692583904687527,
+   "acc_std": 0.01697540986206885,
+   "f1": 0.786739209877706,
+   "auc": 0.8643789455519395,
+   "auc_std": 0.016431064787892972,
+   "ll": 0.45011635422706603,
+   "fold_auc": [
+    0.8719353314549555,
+    0.8370639189632348,
+    0.8572069054900628,
+    0.8859874076689462,
+    0.8697011641824978
+   ]
+  },
+  "LightGBM": {
+   "acc": 0.7631006483140366,
+   "acc_std": 0.016373272819710807,
+   "f1": 0.7810507180008557,
+   "auc": 0.8581287254311644,
+   "auc_std": 0.015355888203273042,
+   "ll": 0.46516517625174886,
+   "fold_auc": [
+    0.8627730277900338,
+    0.8343914560291316,
+    0.8501300960172866,
+    0.8807031901640943,
+    0.8626458571552755
+   ]
+  }
+ },
+ "learning_curve": {
+  "sizes": [
+   2276,
+   5690,
+   11380,
+   17070,
+   22761
+  ],
+  "train": [
+   0.9997501750233824,
+   0.9928914328235436,
+   0.9682270616534485,
+   0.9497364783502208,
+   0.9351436989473647
+  ],
+  "cv": [
+   0.8241911214883579,
+   0.8395030082445973,
+   0.8473438305176753,
+   0.8547873360089802,
+   0.8560703752839995
+  ]
+ },
+ "tuning": {
+  "Logistic Regression": {
+   "search": "grid",
+   "n_candidates": 5.0,
+   "search_s": 9.652910947799683,
+   "best_CV_logloss": 0.4407212426656344,
+   "best_params": {
+    "C": 0.1
+   },
+   "val_AUC_default": 0.8776997084486802,
+   "val_AUC_tuned": 0.8777579191437521,
+   "val_LL_default": 0.44140816948000094,
+   "val_LL_tuned": 0.4413299984080807
+  },
+  "Decision Tree": {
+   "search": "grid",
+   "n_candidates": 16.0,
+   "search_s": 26.641205310821533,
+   "best_CV_logloss": 0.4854428656759993,
+   "best_params": {
+    "max_depth": 6,
+    "min_samples_leaf": 100
+   },
+   "val_AUC_default": 0.7570160971975438,
+   "val_AUC_tuned": 0.866862631850703,
+   "val_LL_default": 2.5496800277608713,
+   "val_LL_tuned": 0.4594785953325631
+  },
+  "Random Forest": {
+   "search": "random",
+   "n_candidates": 8.0,
+   "search_s": 61.997865438461304,
+   "best_CV_logloss": 0.4518542647348536,
+   "best_params": {
+    "n_estimators": 250,
+    "min_samples_leaf": 40,
+    "max_features": 0.3,
+    "max_depth": null
+   },
+   "val_AUC_default": 0.8547390679696215,
+   "val_AUC_tuned": 0.8656716472139356,
+   "val_LL_default": 0.49312579696804254,
+   "val_LL_tuned": 0.4679483010752423
+  },
+  "Gradient Boosting": {
+   "search": "random",
+   "n_candidates": 6.0,
+   "search_s": 138.87893509864807,
+   "best_CV_logloss": 0.44686780038040835,
+   "best_params": {
+    "subsample": 0.6,
+    "n_estimators": 100,
+    "min_samples_leaf": 20,
+    "max_depth": 3,
+    "learning_rate": 0.05
+   },
+   "val_AUC_default": 0.8753033295157012,
+   "val_AUC_tuned": 0.8785280242210914,
+   "val_LL_default": 0.44296235980787757,
+   "val_LL_tuned": 0.43846741461546723
+  },
+  "XGBoost": {
+   "search": "random",
+   "n_candidates": 14.0,
+   "search_s": 48.7189998626709,
+   "best_CV_logloss": 0.44517194231351215,
+   "best_params": {
+    "subsample": 0.6,
+    "reg_lambda": 20,
+    "n_estimators": 200,
+    "min_child_weight": 1,
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "colsample_bytree": 0.5
+   },
+   "val_AUC_default": 0.875531201581921,
+   "val_AUC_tuned": 0.8767446278717818,
+   "val_LL_default": 0.4487505853176117,
+   "val_LL_tuned": 0.442018061876297
+  },
+  "LightGBM": {
+   "search": "random",
+   "n_candidates": 14.0,
+   "search_s": 49.05820322036743,
+   "best_CV_logloss": 0.45060250883817105,
+   "best_params": {
+    "subsample": 0.6,
+    "reg_lambda": 20,
+    "num_leaves": 15,
+    "n_estimators": 200,
+    "min_child_samples": 50,
+    "learning_rate": 0.05,
+    "colsample_bytree": 0.5
+   },
+   "val_AUC_default": 0.8687373950267132,
+   "val_AUC_tuned": 0.8758713205661277,
+   "val_LL_default": 0.46241012315703606,
+   "val_LL_tuned": 0.4445632177098627
+  }
+ },
+ "all_val": {
+  "Logistic Regression": {
+   "family": "individual",
+   "fit_s": 0.9761557579040527,
+   "train_AUC": 0.8727307107703108,
+   "val_Accuracy": 0.7918557662418402,
+   "val_Precision": 0.7936708860759494,
+   "val_Recall": 0.7849273910866299,
+   "val_F1": 0.7892749244712991,
+   "val_ROC_AUC": 0.8776997084486802,
+   "val_PR_AUC": 0.8749232656757303,
+   "val_Brier": 0.1426940793872447,
+   "val_LogLoss": 0.44140816948000094
+  },
+  "Gaussian Naive Bayes": {
+   "family": "individual",
+   "fit_s": 0.8143730163574219,
+   "train_AUC": 0.8310388274308135,
+   "val_Accuracy": 0.7428038545228474,
+   "val_Precision": 0.700260010400416,
+   "val_Recall": 0.8428893340010015,
+   "val_F1": 0.7649832414929273,
+   "val_ROC_AUC": 0.8298785092545573,
+   "val_PR_AUC": 0.8020781338245864,
+   "val_Brier": 0.1962166092494248,
+   "val_LogLoss": 0.743402740327619
+  },
+  "Decision Tree": {
+   "family": "individual",
+   "fit_s": 1.8358945846557617,
+   "train_AUC": 0.9835690050867907,
+   "val_Accuracy": 0.7114081442337582,
+   "val_Precision": 0.7211792702273929,
+   "val_Recall": 0.6828993490235353,
+   "val_F1": 0.7015174897119342,
+   "val_ROC_AUC": 0.7570160971975438,
+   "val_PR_AUC": 0.7115357204204127,
+   "val_Brier": 0.2433956167734363,
+   "val_LogLoss": 2.5496800277608713
+  },
+  "Random Forest": {
+   "family": "bagging",
+   "fit_s": 6.194934844970703,
+   "train_AUC": 0.9661197348685149,
+   "val_Accuracy": 0.7684177805408766,
+   "val_Precision": 0.7811634349030471,
+   "val_Recall": 0.7413620430645969,
+   "val_F1": 0.7607425011240285,
+   "val_ROC_AUC": 0.8547390679696215,
+   "val_PR_AUC": 0.8511969103311302,
+   "val_Brier": 0.15707188832128705,
+   "val_LogLoss": 0.49312579696804254
+  },
+  "Extra Trees": {
+   "family": "bagging",
+   "fit_s": 3.8964083194732666,
+   "train_AUC": 0.9253691326138462,
+   "val_Accuracy": 0.7819086105066833,
+   "val_Precision": 0.7897051215726849,
+   "val_Recall": 0.7643965948923385,
+   "val_F1": 0.7768447837150128,
+   "val_ROC_AUC": 0.8698652137153489,
+   "val_PR_AUC": 0.8665991657129222,
+   "val_Brier": 0.14804594031160334,
+   "val_LogLoss": 0.45380834541062676
+  },
+  "AdaBoost": {
+   "family": "boosting",
+   "fit_s": 31.06479287147522,
+   "train_AUC": 0.86977119464111,
+   "val_Accuracy": 0.7755672987255207,
+   "val_Precision": 0.7986357435197817,
+   "val_Recall": 0.7328492739108663,
+   "val_F1": 0.7643295469382426,
+   "val_ROC_AUC": 0.8681591765195031,
+   "val_PR_AUC": 0.8672638368373461,
+   "val_Brier": 0.17217143664166001,
+   "val_LogLoss": 0.5229352541644959
+  },
+  "Gradient Boosting": {
+   "family": "boosting",
+   "fit_s": 34.63133096694946,
+   "train_AUC": 0.8855990852282294,
+   "val_Accuracy": 0.7864470003108486,
+   "val_Precision": 0.7989494418910046,
+   "val_Recall": 0.7616424636955433,
+   "val_F1": 0.7798500288406076,
+   "val_ROC_AUC": 0.8753033295157012,
+   "val_PR_AUC": 0.8759014406721815,
+   "val_Brier": 0.14465517146190252,
+   "val_LogLoss": 0.44296235980787757
+  },
+  "XGBoost": {
+   "family": "boosting",
+   "fit_s": 4.038892507553101,
+   "train_AUC": 0.8898202163933877,
+   "val_Accuracy": 0.785203605843954,
+   "val_Precision": 0.7989711119905025,
+   "val_Recall": 0.7582623935903856,
+   "val_F1": 0.7780846554049714,
+   "val_ROC_AUC": 0.875531201581921,
+   "val_PR_AUC": 0.875775025371655,
+   "val_Brier": 0.14474600553512573,
+   "val_LogLoss": 0.4487505853176117
+  },
+  "LightGBM": {
+   "family": "boosting",
+   "fit_s": 1.8191721439361572,
+   "train_AUC": 0.9159140763586764,
+   "val_Accuracy": 0.7806652160397887,
+   "val_Precision": 0.7921142258318051,
+   "val_Recall": 0.7570105157736605,
+   "val_F1": 0.7741646396108053,
+   "val_ROC_AUC": 0.8687373950267132,
+   "val_PR_AUC": 0.8678022454835564,
+   "val_Brier": 0.14872829936126722,
+   "val_LogLoss": 0.46241012315703606
+  },
+  "Logistic Regression (tuned)": {
+   "family": "individual",
+   "fit_s": 1.2171156406402588,
+   "train_AUC": 0.8727243535892844,
+   "val_Accuracy": 0.7919801056885297,
+   "val_Precision": 0.7940207752723587,
+   "val_Recall": 0.784677015523285,
+   "val_F1": 0.7893212441757965,
+   "val_ROC_AUC": 0.8777579191437521,
+   "val_PR_AUC": 0.8749589452454979,
+   "val_Brier": 0.14266669134561466,
+   "val_LogLoss": 0.4413299984080807
+  },
+  "Decision Tree (tuned)": {
+   "family": "individual",
+   "fit_s": 1.3643479347229004,
+   "train_AUC": 0.874574434877543,
+   "val_Accuracy": 0.7853279452906434,
+   "val_Precision": 0.804403275607464,
+   "val_Recall": 0.7501251877816725,
+   "val_F1": 0.7763166418345534,
+   "val_ROC_AUC": 0.866862631850703,
+   "val_PR_AUC": 0.8609656322749524,
+   "val_Brier": 0.14877199621403842,
+   "val_LogLoss": 0.4594785953325631
+  },
+  "Random Forest (tuned)": {
+   "family": "bagging",
+   "fit_s": 10.859999179840088,
+   "train_AUC": 0.9227985787974985,
+   "val_Accuracy": 0.7767485234690705,
+   "val_Precision": 0.7841540648830296,
+   "val_Recall": 0.7595142714071107,
+   "val_F1": 0.771637519872814,
+   "val_ROC_AUC": 0.8656716472139356,
+   "val_PR_AUC": 0.8633156619107643,
+   "val_Brier": 0.1502090728517031,
+   "val_LogLoss": 0.4679483010752423
+  },
+  "Gradient Boosting (tuned)": {
+   "family": "boosting",
+   "fit_s": 20.12677550315857,
+   "train_AUC": 0.8784861839589542,
+   "val_Accuracy": 0.7876903947777433,
+   "val_Precision": 0.7972182503574679,
+   "val_Recall": 0.7677766649974962,
+   "val_F1": 0.7822205216504049,
+   "val_ROC_AUC": 0.8785280242210914,
+   "val_PR_AUC": 0.8786601775510733,
+   "val_Brier": 0.14268172793166653,
+   "val_LogLoss": 0.43846741461546723
+  },
+  "XGBoost (tuned)": {
+   "family": "boosting",
+   "fit_s": 1.8375418186187744,
+   "train_AUC": 0.8787229421120933,
+   "val_Accuracy": 0.78843643145788,
+   "val_Precision": 0.7969944293302241,
+   "val_Recall": 0.7701552328492739,
+   "val_F1": 0.7833450054115999,
+   "val_ROC_AUC": 0.8767446278717818,
+   "val_PR_AUC": 0.8771308242172325,
+   "val_Brier": 0.1438363492488861,
+   "val_LogLoss": 0.442018061876297
+  },
+  "LightGBM (tuned)": {
+   "family": "boosting",
+   "fit_s": 1.5183029174804688,
+   "train_AUC": 0.887439155808189,
+   "val_Accuracy": 0.7891824681380167,
+   "val_Precision": 0.8022353714661407,
+   "val_Recall": 0.763770655983976,
+   "val_F1": 0.7825306227153209,
+   "val_ROC_AUC": 0.8758713205661277,
+   "val_PR_AUC": 0.8764062547956266,
+   "val_Brier": 0.14449881016703747,
+   "val_LogLoss": 0.4445632177098627
+  },
+  "Voting (LR+RF+XGB+LGBM)": {
+   "family": "voting/stacking",
+   "fit_s": 13.370849132537842,
+   "train_AUC": 0.8932092692492305,
+   "val_Accuracy": 0.7882499222878459,
+   "val_Precision": 0.7973008045678692,
+   "val_Recall": 0.7691537305958939,
+   "val_F1": 0.7829743851153307,
+   "val_ROC_AUC": 0.8765409368220543,
+   "val_PR_AUC": 0.8759564004415934,
+   "val_Brier": 0.1439449600565617,
+   "val_LogLoss": 0.442812398095286
+  },
+  "Stacking (LR+RF+XGB+LGBM, LR meta)": {
+   "family": "voting/stacking",
+   "fit_s": 72.85681819915771,
+   "train_AUC": 0.882919969147411,
+   "val_Accuracy": 0.7908610506683246,
+   "val_Precision": 0.7981686871292236,
+   "val_Recall": 0.7747871807711567,
+   "val_F1": 0.7863041544911701,
+   "val_ROC_AUC": 0.8775995829609549,
+   "val_PR_AUC": 0.8766794557947545,
+   "val_Brier": 0.14359005050846904,
+   "val_LogLoss": 0.4441164966704436
+  }
+ },
+ "diversity": {
+  "mean_error_corr": 0.7463690129094419,
+  "min_error_corr": 0.44904743489286886,
+  "max_error_corr": 0.9356065286658406,
+  "seed_only_corr": 0.8516226022465151,
+  "oracle_accuracy": 0.8300279763755052,
+  "mean_member_accuracy": 0.7865557973267019,
+  "ensemble_accuracy": {
+   "Voting (LR+RF+XGB+LGBM)": 0.7882499222878459,
+   "Stacking (LR+RF+XGB+LGBM, LR meta)": 0.7908610506683246
+  },
+  "lr_vs_trees": 0.8325717566894765
+ },
+ "final_cls": {
+  "name": "Gradient Boosting (tuned)",
+  "rule": "lowest validation log-loss; ties within 0.002 resolved in favour of the faster / simpler model",
+  "top3_by_avg_rank": [
+   "Gradient Boosting (tuned)",
+   "Logistic Regression (tuned)",
+   "Logistic Regression"
+  ],
+  "near_best": [
+   "Gradient Boosting (tuned)"
+  ],
+  "id": "gradient_boosting"
+ },
+ "permutation": {
+  "rrr": 0.1349,
+  "runs_per_wicket_left": 0.09131,
+  "rrr_minus_crr": 0.02173,
+  "wickets_left": 0.01997,
+  "runs_left": 0.00566,
+  "par_ratio": 0.00386,
+  "resources_left": 0.00282,
+  "crr": 0.00123,
+  "balls_left": 0.00043,
+  "form_vs_crr": 0.00028,
+  "phase": 0.00017,
+  "batting_team": 0.0,
+  "venue_group": 0.0,
+  "bowling_team": 0.0,
+  "score": 0.0
+ },
+ "shap_top": {
+  "rrr": 0.8638,
+  "runs_per_wicket_left": 0.5853,
+  "rrr_minus_crr": 0.3201,
+  "wickets_left": 0.2487,
+  "par_ratio": 0.1814,
+  "runs_left": 0.165,
+  "resources_left": 0.0739,
+  "crr": 0.0581,
+  "form_vs_crr": 0.0454,
+  "balls_left": 0.0437,
+  "runs_last5": 0.0342,
+  "last5_rate": 0.0255
+ },
+ "error_analysis": {
+  "confusion": {
+   "TN": 6537,
+   "FP": 1560,
+   "FN": 1855,
+   "TP": 6133
+  },
+  "by_over_error": {
+   "1": 0.3005,
+   "2": 0.2535,
+   "3": 0.2547,
+   "4": 0.2547,
+   "5": 0.2711,
+   "6": 0.2383,
+   "7": 0.2371,
+   "8": 0.2148,
+   "9": 0.215,
+   "10": 0.231,
+   "11": 0.2354,
+   "12": 0.229,
+   "13": 0.1799,
+   "14": 0.1862,
+   "15": 0.1681,
+   "16": 0.1827,
+   "17": 0.1414,
+   "18": 0.1332,
+   "19": 0.1264,
+   "20": 0.1049
+  },
+  "by_confidence": {
+   "(-0.001, 0.2]": 0.4673,
+   "(0.2, 0.4]": 0.3202,
+   "(0.4, 0.6]": 0.2209,
+   "(0.6, 0.8]": 0.1206,
+   "(0.8, 1.0]": 0.0424
+  },
+  "matches_with_big_swing": 9,
+  "val_matches": 142,
+  "high_confidence_errors": 205,
+  "high_confidence_states": 4834
+ },
+ "calibration": {
+  "Gradient Boosting (tuned)": {
+   "brier": 0.14268172793166653,
+   "ece": 0.026431318526772503
+  },
+  "Logistic Regression": {
+   "brier": 0.1426940793872447,
+   "ece": 0.025181371472571924
+  },
+  "Random Forest (tuned)": {
+   "brier": 0.1502090728517031,
+   "ece": 0.028477014793691743
+  },
+  "Gaussian Naive Bayes": {
+   "brier": 0.1962166092494248,
+   "ece": 0.1535080999055607
+  }
+ },
+ "cls_test": {
+  "logreg": {
+   "Accuracy": 0.8015681774717919,
+   "Precision": 0.8838934572756525,
+   "Recall": 0.7177384235738133,
+   "F1": 0.7921973884482897,
+   "ROC_AUC": 0.9058413366088606,
+   "PR_AUC": 0.913831832046941,
+   "Brier": 0.13597430773929686,
+   "LogLoss": 0.41614364367906664
+  },
+  "naive_bayes": {
+   "Accuracy": 0.7898642187798814,
+   "Precision": 0.7690658698194102,
+   "Recall": 0.859268398896792,
+   "F1": 0.8116687234334293,
+   "ROC_AUC": 0.8678758040126713,
+   "PR_AUC": 0.8542522610726104,
+   "Brier": 0.16544503180098413,
+   "LogLoss": 0.6547921868780765
+  },
+  "decision_tree": {
+   "Accuracy": 0.7378466245936125,
+   "Precision": 0.7996364895274364,
+   "Recall": 0.6705617651328204,
+   "F1": 0.7294331280593715,
+   "ROC_AUC": 0.7971990244454735,
+   "PR_AUC": 0.7778673222730492,
+   "Brier": 0.21841692326750042,
+   "LogLoss": 2.2423883114104
+  },
+  "random_forest": {
+   "Accuracy": 0.7949894817364697,
+   "Precision": 0.8808360477741585,
+   "Recall": 0.7065611844970242,
+   "F1": 0.7841320982682239,
+   "ROC_AUC": 0.8999242519592673,
+   "PR_AUC": 0.9059961473073617,
+   "Brier": 0.1396866505448368,
+   "LogLoss": 0.4286864339694531
+  },
+  "extra_trees": {
+   "Accuracy": 0.8004207305412124,
+   "Precision": 0.876627947905667,
+   "Recall": 0.7230367252141094,
+   "F1": 0.7924588338238804,
+   "ROC_AUC": 0.9022132696125416,
+   "PR_AUC": 0.9083448629332586,
+   "Brier": 0.13599088497379155,
+   "LogLoss": 0.4153608941846353
+  },
+  "adaboost": {
+   "Accuracy": 0.7996557659208262,
+   "Precision": 0.8509204470742933,
+   "Recall": 0.7514878792277544,
+   "F1": 0.7981191705850613,
+   "ROC_AUC": 0.8961062529233237,
+   "PR_AUC": 0.8982646486414302,
+   "Brier": 0.15930122340764036,
+   "LogLoss": 0.49357456479226675
+  },
+  "gradient_boosting": {
+   "Accuracy": 0.798661311914324,
+   "Precision": 0.8863677618442548,
+   "Recall": 0.708811148207287,
+   "F1": 0.7877076947894822,
+   "ROC_AUC": 0.902944548753271,
+   "PR_AUC": 0.9102964206354108,
+   "Brier": 0.13812703922299338,
+   "LogLoss": 0.4225821546150995
+  },
+  "xgboost": {
+   "Accuracy": 0.8023331420921782,
+   "Precision": 0.8855454056958625,
+   "Recall": 0.7176658440992887,
+   "F1": 0.7928159076330982,
+   "ROC_AUC": 0.904049594287956,
+   "PR_AUC": 0.9100258846425084,
+   "Brier": 0.1359439492225647,
+   "LogLoss": 0.4176551401615143
+  },
+  "lightgbm": {
+   "Accuracy": 0.7971696309045707,
+   "Precision": 0.8879428728371327,
+   "Recall": 0.7039483234141385,
+   "F1": 0.7853123355329744,
+   "ROC_AUC": 0.9041445603077684,
+   "PR_AUC": 0.9097630565029415,
+   "Brier": 0.13771365255845097,
+   "LogLoss": 0.42346477543469124
+  },
+  "voting": {
+   "Accuracy": 0.801338688085676,
+   "Precision": 0.888135286670284,
+   "Recall": 0.7128030193061402,
+   "F1": 0.7908680947012401,
+   "ROC_AUC": 0.9052787943292772,
+   "PR_AUC": 0.9119879830274488,
+   "Brier": 0.13615068150926432,
+   "LogLoss": 0.4163455053604802
+  },
+  "stacking": {
+   "Accuracy": 0.802180149168101,
+   "Precision": 0.8903301886792453,
+   "Recall": 0.7123675424589926,
+   "F1": 0.7914684299653254,
+   "ROC_AUC": 0.9057621429944644,
+   "PR_AUC": 0.9131044107113346,
+   "Brier": 0.13859731508139395,
+   "LogLoss": 0.4291091560818393
+  }
+ },
+ "cls_test_baselines": {
+  "Majority class": {
+   "Accuracy": 0.526984126984127,
+   "Precision": 0.526984126984127,
+   "Recall": 1.0,
+   "F1": 0.6902286902286903,
+   "ROC_AUC": 0.5,
+   "PR_AUC": 0.526984126984127,
+   "Brier": 0.473015873015873,
+   "LogLoss": 6.5349563147062675
+  },
+  "Rule: current rate vs required rate": {
+   "Accuracy": 0.7550965767833238,
+   "Precision": 0.7717191069191659,
+   "Recall": 0.7601248366961824,
+   "F1": 0.7658780942630443,
+   "ROC_AUC": 0.8376896061743929,
+   "PR_AUC": 0.8327029174701818,
+   "Brier": 0.16727349158301835,
+   "LogLoss": 0.5173029419816176
+  }
+ },
+ "stage_test": [
+  {
+   "over_mid": 0.5,
+   "acc": 0.6779,
+   "auc": 0.7889,
+   "n": 1422
+  },
+  {
+   "over_mid": 1.5,
+   "acc": 0.6835,
+   "auc": 0.8168,
+   "n": 1422
+  },
+  {
+   "over_mid": 2.5,
+   "acc": 0.6878,
+   "auc": 0.8276,
+   "n": 1422
+  },
+  {
+   "over_mid": 3.5,
+   "acc": 0.7025,
+   "auc": 0.8513,
+   "n": 1422
+  },
+  {
+   "over_mid": 4.5,
+   "acc": 0.718,
+   "auc": 0.8612,
+   "n": 1422
+  },
+  {
+   "over_mid": 5.5,
+   "acc": 0.73,
+   "auc": 0.8696,
+   "n": 1422
+  },
+  {
+   "over_mid": 7.0,
+   "acc": 0.7697,
+   "auc": 0.8882,
+   "n": 2835
+  },
+  {
+   "over_mid": 9.0,
+   "acc": 0.8084,
+   "auc": 0.8982,
+   "n": 2823
+  },
+  {
+   "over_mid": 11.0,
+   "acc": 0.8298,
+   "auc": 0.9138,
+   "n": 2767
+  },
+  {
+   "over_mid": 13.0,
+   "acc": 0.8626,
+   "auc": 0.9354,
+   "n": 2730
+  },
+  {
+   "over_mid": 15.0,
+   "acc": 0.8834,
+   "auc": 0.9494,
+   "n": 2632
+  },
+  {
+   "over_mid": 17.0,
+   "acc": 0.8969,
+   "auc": 0.9663,
+   "n": 2298
+  },
+  {
+   "over_mid": 19.0,
+   "acc": 0.9215,
+   "auc": 0.9798,
+   "n": 1528
+  }
+ ],
+ "cls_gap": {
+  "val_auc": 0.8785280242210914,
+  "test_auc": 0.902944548753271,
+  "val_acc": 0.7876903947777433,
+  "test_acc": 0.798661311914324
+ },
+ "reg_val": {
+  "Linear Regression": {
+   "family": "linear",
+   "fit_s": 1.3393092155456543,
+   "MSE": 481.5921598644041,
+   "MAE": 16.599669491762494,
+   "RMSE": 21.945208129894876,
+   "R2": 0.4992039643091969
+  },
+  "Ridge": {
+   "family": "linear",
+   "fit_s": 1.280707597732544,
+   "MSE": 481.68162155165123,
+   "MAE": 16.60120262921617,
+   "RMSE": 21.94724633186704,
+   "R2": 0.49911093526501105
+  },
+  "Decision Tree": {
+   "family": "tree",
+   "fit_s": 1.581606388092041,
+   "MSE": 519.0398919308653,
+   "MAE": 17.09362962058476,
+   "RMSE": 22.782447013674044,
+   "R2": 0.4602629737212782
+  },
+  "Random Forest": {
+   "family": "bagging",
+   "fit_s": 7.313740015029907,
+   "MSE": 486.29369059825905,
+   "MAE": 16.495836882563513,
+   "RMSE": 22.05206771707041,
+   "R2": 0.49431495624507893
+  },
+  "Extra Trees": {
+   "family": "bagging",
+   "fit_s": 5.7972424030303955,
+   "MSE": 483.9410691351933,
+   "MAE": 16.46307439577406,
+   "RMSE": 21.998660621392233,
+   "R2": 0.4967613903866068
+  },
+  "Gradient Boosting": {
+   "family": "boosting",
+   "fit_s": 38.96579647064209,
+   "MSE": 473.53011861133257,
+   "MAE": 16.325523860030422,
+   "RMSE": 21.760747197909648,
+   "R2": 0.5075874859600699
+  },
+  "XGBoost": {
+   "family": "boosting",
+   "fit_s": 2.845454454421997,
+   "MSE": 473.63906590599584,
+   "MAE": 16.310198158365694,
+   "RMSE": 21.763250352509292,
+   "R2": 0.5074741943041552
+  },
+  "LightGBM": {
+   "family": "boosting",
+   "fit_s": 2.1130709648132324,
+   "MSE": 474.808473805478,
+   "MAE": 16.316867437855027,
+   "RMSE": 21.7901003624462,
+   "R2": 0.5062581553214378
+  },
+  "XGBoost (tuned)": {
+   "family": "boosting",
+   "fit_s": 26.075011730194092,
+   "MSE": 473.00503351307356,
+   "MAE": 16.318233664951396,
+   "RMSE": 21.74867889121253,
+   "R2": 0.5081335092501551
+  },
+  "LightGBM (tuned)": {
+   "family": "boosting",
+   "fit_s": 22.191354751586914,
+   "MSE": 473.8008885134424,
+   "MAE": 16.308370937358283,
+   "RMSE": 21.766967830027276,
+   "R2": 0.5073059188897107
+  },
+  "Voting ensemble": {
+   "family": "ensemble",
+   "fit_s": 12.274788618087769,
+   "MSE": 472.52094635663303,
+   "MAE": 16.288463014410237,
+   "RMSE": 21.737546925921357,
+   "R2": 0.5086368997724231
+  },
+  "Stacking ensemble": {
+   "family": "ensemble",
+   "fit_s": 53.26178240776062,
+   "MSE": 473.1247987076308,
+   "MAE": 16.336524778589997,
+   "RMSE": 21.75143210705058,
+   "R2": 0.5080089683218625
+  }
+ },
+ "reg_baselines_val": {
+  "Constant (mean total)": {
+   "MSE": 1028.1977,
+   "MAE": 25.6741,
+   "RMSE": 32.0655,
+   "R2": -0.0692
+  },
+  "Current-run-rate projection": {
+   "MSE": 1810.9258,
+   "MAE": 27.2636,
+   "RMSE": 42.555,
+   "R2": -0.8831
+  },
+  "Run rate of last 5 overs projection": {
+   "MSE": 1856.9081,
+   "MAE": 27.7917,
+   "RMSE": 43.0919,
+   "R2": -0.931
+  }
+ },
+ "reg_tuning": {
+  "XGBoost": {
+   "best_params": {
+    "subsample": 0.9,
+    "reg_lambda": 10,
+    "n_estimators": 300,
+    "min_child_weight": 10,
+    "max_depth": 3,
+    "learning_rate": 0.06
+   },
+   "cv_MAE": 15.10876178741455,
+   "val_MAE_default": 16.310198158365694,
+   "val_MAE_tuned": 16.318233664951396
+  },
+  "LightGBM": {
+   "best_params": {
+    "subsample": 0.9,
+    "reg_lambda": 10,
+    "num_leaves": 7,
+    "n_estimators": 300,
+    "min_child_samples": 50,
+    "learning_rate": 0.06
+   },
+   "cv_MAE": 15.121711053683057,
+   "val_MAE_default": 16.316867437855027,
+   "val_MAE_tuned": 16.308370937358283
+  }
+ },
+ "reg_by_over": {
+  "1": {
+   "err": 25.307,
+   "base": 103.156
+  },
+  "2": {
+   "err": 24.518,
+   "base": 63.172
+  },
+  "3": {
+   "err": 24.489,
+   "base": 48.777
+  },
+  "4": {
+   "err": 24.114,
+   "base": 40.234
+  },
+  "5": {
+   "err": 22.404,
+   "base": 34.556
+  },
+  "6": {
+   "err": 21.216,
+   "base": 30.228
+  },
+  "7": {
+   "err": 20.473,
+   "base": 27.725
+  },
+  "8": {
+   "err": 19.695,
+   "base": 26.444
+  },
+  "9": {
+   "err": 18.547,
+   "base": 24.082
+  },
+  "10": {
+   "err": 17.09,
+   "base": 22.098
+  },
+  "11": {
+   "err": 16.552,
+   "base": 20.448
+  },
+  "12": {
+   "err": 15.534,
+   "base": 19.319
+  },
+  "13": {
+   "err": 14.638,
+   "base": 18.145
+  },
+  "14": {
+   "err": 13.219,
+   "base": 16.508
+  },
+  "15": {
+   "err": 11.804,
+   "base": 15.439
+  },
+  "16": {
+   "err": 10.521,
+   "base": 14.034
+  },
+  "17": {
+   "err": 9.177,
+   "base": 12.158
+  },
+  "18": {
+   "err": 7.567,
+   "base": 9.756
+  },
+  "19": {
+   "err": 5.816,
+   "base": 6.679
+  },
+  "20": {
+   "err": 3.786,
+   "base": 3.381
+  }
+ },
+ "reg_test": {
+  "linear_reg": {
+   "MSE": 698.0170423050089,
+   "MAE": 19.47051279414427,
+   "RMSE": 26.420012155655964,
+   "R2": 0.45213559094194555
+  },
+  "ridge": {
+   "MSE": 698.1479352429658,
+   "MAE": 19.472481494426003,
+   "RMSE": 26.422489194679706,
+   "R2": 0.4520328547940331
+  },
+  "decision_tree_reg": {
+   "MSE": 732.3816973129118,
+   "MAE": 19.774071899906904,
+   "RMSE": 27.062551566933074,
+   "R2": 0.4251632245564242
+  },
+  "random_forest_reg": {
+   "MSE": 704.8568897282612,
+   "MAE": 19.31735738633496,
+   "RMSE": 26.549141035601533,
+   "R2": 0.44676708453096603
+  },
+  "extra_trees_reg": {
+   "MSE": 701.5473746409332,
+   "MAE": 19.26300964472942,
+   "RMSE": 26.48673960005144,
+   "R2": 0.4493646794573022
+  },
+  "gradient_boosting_reg": {
+   "MSE": 691.3555718599779,
+   "MAE": 19.08171149991196,
+   "RMSE": 26.293641281876077,
+   "R2": 0.45736409160544345
+  },
+  "xgboost_reg": {
+   "MSE": 688.7266472171722,
+   "MAE": 19.051185987188077,
+   "RMSE": 26.243602024439635,
+   "R2": 0.45942750003044797
+  },
+  "lightgbm_reg": {
+   "MSE": 691.7280321112019,
+   "MAE": 19.12773968909483,
+   "RMSE": 26.300723034000452,
+   "R2": 0.45707175244598597
+  },
+  "voting_reg": {
+   "MSE": 687.0221835785113,
+   "MAE": 19.06227330746332,
+   "RMSE": 26.211108018901285,
+   "R2": 0.46076531115476127
+  },
+  "stacking_reg": {
+   "MSE": 685.8232617628018,
+   "MAE": 19.07203370155326,
+   "RMSE": 26.188227541450793,
+   "R2": 0.46170632914180265
+  }
+ },
+ "reg_test_baseline": {
+  "MSE": 2014.0977436415276,
+  "MAE": 28.108926326733023,
+  "RMSE": 44.87870033369424,
+  "R2": -0.5808388667151718
+ },
+ "final_reg": {
+  "id": "voting_reg",
+  "name": "Voting ensemble",
+  "interval_coverage_test": 0.7688162449591378,
+  "interval": {
+   "powerplay": [
+    -31.6691306711424,
+    42.63451562128297
+   ],
+   "middle": [
+    -24.242870530516715,
+    29.200053228379925
+   ],
+   "death": [
+    -10.011950453367088,
+    13.965748902721138
+   ]
+  }
+ },
+ "reload": {
+  "default_identical": true,
+  "all_models_identical": true,
+  "n_models": 21
+ },
+ "api_demo": {
+  "health": {
+   "status": "ok",
+   "model_loaded": true,
+   "default_classification": "gradient_boosting",
+   "default_regression": "voting_reg",
+   "models_available": 21,
+   "version": "1.0.0"
+  },
+  "predict": {
+   "logreg": {
+    "task": "classification",
+    "win_probability": 0.1826,
+    "lose_probability": 0.8174,
+    "predicted_class": "chasing team loses",
+    "favourite": "Mumbai Indians",
+    "confidence": "strong favourite",
+    "situation": {
+     "runs_left": 58,
+     "balls_left": 24,
+     "wickets_left": 6,
+     "current_run_rate": 7.5,
+     "required_run_rate": 14.5
+    },
+    "imputed_fields": [
+     "runs_last_5"
+    ],
+    "warnings": [],
+    "model": {
+     "id": "logreg",
+     "name": "Logistic Regression",
+     "task": "classification",
+     "family": "linear",
+     "version": "1.0.0"
+    }
+   },
+   "random_forest": {
+    "task": "classification",
+    "win_probability": 0.396,
+    "lose_probability": 0.604,
+    "predicted_class": "chasing team loses",
+    "favourite": "Mumbai Indians",
+    "confidence": "leaning",
+    "situation": {
+     "runs_left": 58,
+     "balls_left": 24,
+     "wickets_left": 6,
+     "current_run_rate": 7.5,
+     "required_run_rate": 14.5
+    },
+    "imputed_fields": [
+     "runs_last_5"
+    ],
+    "warnings": [],
+    "model": {
+     "id": "random_forest",
+     "name": "Random Forest (tuned)",
+     "task": "classification",
+     "family": "bagging",
+     "version": "1.0.0"
+    }
+   },
+   "gradient_boosting": {
+    "task": "classification",
+    "win_probability": 0.2023,
+    "lose_probability": 0.7977,
+    "predicted_class": "chasing team loses",
+    "favourite": "Mumbai Indians",
+    "confidence": "strong favourite",
+    "situation": {
+     "runs_left": 58,
+     "balls_left": 24,
+     "wickets_left": 6,
+     "current_run_rate": 7.5,
+     "required_run_rate": 14.5
+    },
+    "imputed_fields": [
+     "runs_last_5"
+    ],
+    "warnings": [],
+    "model": {
+     "id": "gradient_boosting",
+     "name": "Gradient Boosting (tuned)",
+     "task": "classification",
+     "family": "boosting",
+     "version": "1.0.0"
+    }
+   }
+  },
+  "score": {
+   "task": "regression",
+   "projected_score": 183,
+   "interval": {
+    "low": 159,
+    "high": 212,
+    "level": 0.8
+   },
+   "runs_to_come": 95,
+   "run_rate_projection": 176,
+   "situation": {
+    "balls_left": 60,
+    "wickets_left": 8,
+    "current_run_rate": 8.8
+   },
+   "imputed_fields": [
+    "runs_last_5"
+   ],
+   "warnings": [],
+   "model": {
+    "id": "voting_reg",
+    "name": "Voting ensemble",
+    "task": "regression",
+    "family": "ensemble",
+    "version": "1.0.0"
+   }
+  },
+  "invalid_status": 422,
+  "unknown_model_status": 404
+ },
+ "figures": [
+  "01_target_distribution",
+  "02_feature_distributions",
+  "03_feature_target",
+  "04_correlation",
+  "05_outliers",
+  "06_domain_chase_heatmap",
+  "07_feature_selection",
+  "08_split",
+  "09_individual_model_comparison",
+  "10_roc_pr_confusion",
+  "11_accuracy_by_over",
+  "12_cross_validation",
+  "13_learning_curve",
+  "14_hyperparameter_tuning",
+  "15_all_models_comparison",
+  "16_model_diversity",
+  "17_permutation_importance",
+  "18_shap_summary",
+  "19_partial_dependence",
+  "20_error_analysis",
+  "21_calibration",
+  "22_final_test_evaluation",
+  "23_regression_comparison",
+  "24_regression_test"
+ ],
+ "random_state": 42,
+ "summary_table": [
+  {
+   "task": "classification",
+   "model": "Logistic Regression",
+   "family": "linear",
+   "default": "",
+   "Accuracy": 0.8015681775,
+   "Precision": 0.8838934573,
+   "Recall": 0.7177384236,
+   "F1": 0.7921973884,
+   "ROC_AUC": 0.9058413366,
+   "Brier": 0.1359743077,
+   "MSE": null,
+   "MAE": null,
+   "RMSE": null,
+   "R2": null
+  },
+  {
+   "task": "classification",
+   "model": "Gaussian Naive Bayes",
+   "family": "probabilistic",
+   "default": "",
+   "Accuracy": 0.7898642188,
+   "Precision": 0.7690658698,
+   "Recall": 0.8592683989,
+   "F1": 0.8116687234,
+   "ROC_AUC": 0.867875804,
+   "Brier": 0.1654450318,
+   "MSE": null,
+   "MAE": null,
+   "RMSE": null,
+   "R2": null
+  },
+  {
+   "task": "classification",
+   "model": "Decision Tree",
+   "family": "tree",
+   "default": "",
+   "Accuracy": 0.7378466246,
+   "Precision": 0.7996364895,
+   "Recall": 0.6705617651,
+   "F1": 0.7294331281,
+   "ROC_AUC": 0.7971990244,
+   "Brier": 0.2184169233,
+   "MSE": null,
+   "MAE": null,
+   "RMSE": null,
+   "R2": null
+  },
+  {
+   "task": "classification",
+   "model": "Random Forest (tuned)",
+   "family": "bagging",
+   "default": "",
+   "Accuracy": 0.7949894817,
+   "Precision": 0.8808360478,
+   "Recall": 0.7065611845,
+   "F1": 0.7841320983,
+   "ROC_AUC": 0.899924252,
+   "Brier": 0.1396866505,
+   "MSE": null,
+   "MAE": null,
+   "RMSE": null,
+   "R2": null
+  },
+  {
+   "task": "classification",
+   "model": "Extra Trees",
+   "family": "bagging",
+   "default": "",
+   "Accuracy": 0.8004207305,
+   "Precision": 0.8766279479,
+   "Recall": 0.7230367252,
+   "F1": 0.7924588338,
+   "ROC_AUC": 0.9022132696,
+   "Brier": 0.135990885,
+   "MSE": null,
+   "MAE": null,
+   "RMSE": null,
+   "R2": null
+  },
+  {
+   "task": "classification",
+   "model": "AdaBoost",
+   "family": "boosting",
+   "default": "",
+   "Accuracy": 0.7996557659,
+   "Precision": 0.8509204471,
+   "Recall": 0.7514878792,
+   "F1": 0.7981191706,
+   "ROC_AUC": 0.8961062529,
+   "Brier": 0.1593012234,
+   "MSE": null,
+   "MAE": null,
+   "RMSE": null,
+   "R2": null
+  },
+  {
+   "task": "classification",
+   "model": "Gradient Boosting (tuned)",
+   "family": "boosting",
+   "default": "yes",
+   "Accuracy": 0.7986613119,
+   "Precision": 0.8863677618,
+   "Recall": 0.7088111482,
+   "F1": 0.7877076948,
+   "ROC_AUC": 0.9029445488,
+   "Brier": 0.1381270392,
+   "MSE": null,
+   "MAE": null,
+   "RMSE": null,
+   "R2": null
+  },
+  {
+   "task": "classification",
+   "model": "XGBoost (tuned)",
+   "family": "boosting",
+   "default": "",
+   "Accuracy": 0.8023331421,
+   "Precision": 0.8855454057,
+   "Recall": 0.7176658441,
+   "F1": 0.7928159076,
+   "ROC_AUC": 0.9040495943,
+   "Brier": 0.1359439492,
+   "MSE": null,
+   "MAE": null,
+   "RMSE": null,
+   "R2": null
+  },
+  {
+   "task": "classification",
+   "model": "LightGBM (tuned)",
+   "family": "boosting",
+   "default": "",
+   "Accuracy": 0.7971696309,
+   "Precision": 0.8879428728,
+   "Recall": 0.7039483234,
+   "F1": 0.7853123355,
+   "ROC_AUC": 0.9041445603,
+   "Brier": 0.1377136526,
+   "MSE": null,
+   "MAE": null,
+   "RMSE": null,
+   "R2": null
+  },
+  {
+   "task": "classification",
+   "model": "Voting ensemble",
+   "family": "ensemble",
+   "default": "",
+   "Accuracy": 0.8013386881,
+   "Precision": 0.8881352867,
+   "Recall": 0.7128030193,
+   "F1": 0.7908680947,
+   "ROC_AUC": 0.9052787943,
+   "Brier": 0.1361506815,
+   "MSE": null,
+   "MAE": null,
+   "RMSE": null,
+   "R2": null
+  },
+  {
+   "task": "classification",
+   "model": "Stacking ensemble",
+   "family": "ensemble",
+   "default": "",
+   "Accuracy": 0.8021801492,
+   "Precision": 0.8903301887,
+   "Recall": 0.7123675425,
+   "F1": 0.79146843,
+   "ROC_AUC": 0.905762143,
+   "Brier": 0.1385973151,
+   "MSE": null,
+   "MAE": null,
+   "RMSE": null,
+   "R2": null
+  },
+  {
+   "task": "regression",
+   "model": "Linear Regression",
+   "family": "linear",
+   "default": "",
+   "Accuracy": null,
+   "Precision": null,
+   "Recall": null,
+   "F1": null,
+   "ROC_AUC": null,
+   "Brier": null,
+   "MSE": 698.017042305,
+   "MAE": 19.4705127941,
+   "RMSE": 26.4200121557,
+   "R2": 0.4521355909
+  },
+  {
+   "task": "regression",
+   "model": "Ridge Regression",
+   "family": "linear",
+   "default": "",
+   "Accuracy": null,
+   "Precision": null,
+   "Recall": null,
+   "F1": null,
+   "ROC_AUC": null,
+   "Brier": null,
+   "MSE": 698.147935243,
+   "MAE": 19.4724814944,
+   "RMSE": 26.4224891947,
+   "R2": 0.4520328548
+  },
+  {
+   "task": "regression",
+   "model": "Decision Tree",
+   "family": "tree",
+   "default": "",
+   "Accuracy": null,
+   "Precision": null,
+   "Recall": null,
+   "F1": null,
+   "ROC_AUC": null,
+   "Brier": null,
+   "MSE": 732.3816973129,
+   "MAE": 19.7740718999,
+   "RMSE": 27.0625515669,
+   "R2": 0.4251632246
+  },
+  {
+   "task": "regression",
+   "model": "Random Forest",
+   "family": "bagging",
+   "default": "",
+   "Accuracy": null,
+   "Precision": null,
+   "Recall": null,
+   "F1": null,
+   "ROC_AUC": null,
+   "Brier": null,
+   "MSE": 704.8568897283,
+   "MAE": 19.3173573863,
+   "RMSE": 26.5491410356,
+   "R2": 0.4467670845
+  },
+  {
+   "task": "regression",
+   "model": "Extra Trees",
+   "family": "bagging",
+   "default": "",
+   "Accuracy": null,
+   "Precision": null,
+   "Recall": null,
+   "F1": null,
+   "ROC_AUC": null,
+   "Brier": null,
+   "MSE": 701.5473746409,
+   "MAE": 19.2630096447,
+   "RMSE": 26.4867396001,
+   "R2": 0.4493646795
+  },
+  {
+   "task": "regression",
+   "model": "Gradient Boosting",
+   "family": "boosting",
+   "default": "",
+   "Accuracy": null,
+   "Precision": null,
+   "Recall": null,
+   "F1": null,
+   "ROC_AUC": null,
+   "Brier": null,
+   "MSE": 691.35557186,
+   "MAE": 19.0817114999,
+   "RMSE": 26.2936412819,
+   "R2": 0.4573640916
+  },
+  {
+   "task": "regression",
+   "model": "XGBoost (tuned)",
+   "family": "boosting",
+   "default": "",
+   "Accuracy": null,
+   "Precision": null,
+   "Recall": null,
+   "F1": null,
+   "ROC_AUC": null,
+   "Brier": null,
+   "MSE": 688.7266472172,
+   "MAE": 19.0511859872,
+   "RMSE": 26.2436020244,
+   "R2": 0.4594275
+  },
+  {
+   "task": "regression",
+   "model": "LightGBM (tuned)",
+   "family": "boosting",
+   "default": "",
+   "Accuracy": null,
+   "Precision": null,
+   "Recall": null,
+   "F1": null,
+   "ROC_AUC": null,
+   "Brier": null,
+   "MSE": 691.7280321112,
+   "MAE": 19.1277396891,
+   "RMSE": 26.300723034,
+   "R2": 0.4570717524
+  },
+  {
+   "task": "regression",
+   "model": "Voting ensemble",
+   "family": "ensemble",
+   "default": "yes",
+   "Accuracy": null,
+   "Precision": null,
+   "Recall": null,
+   "F1": null,
+   "ROC_AUC": null,
+   "Brier": null,
+   "MSE": 687.0221835785,
+   "MAE": 19.0622733075,
+   "RMSE": 26.2111080189,
+   "R2": 0.4607653112
+  },
+  {
+   "task": "regression",
+   "model": "Stacking ensemble",
+   "family": "ensemble",
+   "default": "",
+   "Accuracy": null,
+   "Precision": null,
+   "Recall": null,
+   "F1": null,
+   "ROC_AUC": null,
+   "Brier": null,
+   "MSE": 685.8232617628,
+   "MAE": 19.0720337016,
+   "RMSE": 26.1882275415,
+   "R2": 0.4617063291
+  }
+ ]
+}
